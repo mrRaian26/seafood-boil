@@ -52,6 +52,16 @@
 #transition{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;isolation:isolate}
 #transition.go{opacity:1;visibility:visible}
 .floral-wash,.rose-wash,.paper-wash,.night-wash{position:absolute;inset:0;opacity:0}
+
+/* The opening gift gets its own burst animation, not the full floral-wall curtain. */
+.gift-opening-wash{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,#fff8e9 0,#f4c9d6 48%,#b99bcf 100%);animation:giftWash 3.9s ease both}
+.gift-burst-petal{position:absolute;left:50%;top:52%;font-size:clamp(22px,5vw,48px);color:var(--tone);text-shadow:0 5px 12px #67324b44;animation:giftPetalBurst 3.9s cubic-bezier(.15,.7,.2,1) both;animation-delay:var(--delay);opacity:0}
+.gift-box-burst{position:absolute;left:50%;top:53%;width:86px;height:70px;transform:translate(-50%,-50%) scale(.1);border-radius:9px;background:linear-gradient(135deg,#dca1b8,#8e496b);border:3px solid #fff0df;box-shadow:0 0 0 12px #fff5e655,0 15px 35px #57253e55;animation:giftBoxOpen 2.1s ease-out both}
+.gift-box-burst:before{content:"";position:absolute;left:-8px;top:-17px;width:96px;height:18px;border-radius:5px;background:#f3d4d1;border:2px solid #fff5e6}
+.gift-box-burst:after{content:"";position:absolute;left:34px;top:-17px;width:13px;height:70px;background:#f8e5b9}
+@keyframes giftWash{0%{opacity:0}18%,70%{opacity:1}100%{opacity:0}}
+@keyframes giftBoxOpen{0%{transform:translate(-50%,-50%) scale(.1) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.1) rotate(4deg);opacity:1}48%{transform:translate(-50%,-65%) scale(.9) rotate(-5deg);opacity:1}100%{transform:translate(-50%,-100%) scale(.2) rotate(15deg);opacity:0}}
+@keyframes giftPetalBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--scale)) rotate(var(--spin))}}
 .floral-wash{background:radial-gradient(ellipse at 50% 45%,#fff8e8 0,#f5d6dc 42%,#c9b3dc 100%);animation:curtainWash 4.6s ease both}
 .bloom-core{position:absolute;left:50%;top:50%;width:7vmin;height:7vmin;border-radius:50%;background:#fff6df;box-shadow:0 0 55px 35px #fff3d2;transform:translate(-50%,-50%) scale(.05);animation:corePulse 4.6s ease both}
 .bloom-flower,.rose-bloom{position:absolute;transform:translate(-50%,-50%) scale(.05);animation:flowerCurtain 4.6s cubic-bezier(.16,.72,.18,1) both;animation-delay:var(--delay);filter:drop-shadow(0 5px 7px #55304455)}
@@ -85,10 +95,10 @@
 .paper:after{inset:10px;border:1px solid #b88b7c88;border-style:double}
 .photo-slot{width:88%;padding:10px 10px 42px;margin:17px auto 18px;background:linear-gradient(145deg,#fffefa,#f4e9db);border:1px solid #d8c7b5;border-radius:3px;box-shadow:0 10px 20px #3a172044,0 2px 3px #fff inset;position:relative;z-index:2}
 .photo-slot:before{content:"";position:absolute;inset:5px;border:1px solid #d7bca5;pointer-events:none}
-.photo-slot:after{content:"";position:absolute;left:14px;right:14px;top:14px;bottom:45px;border:1px solid #ffffffaa;pointer-events:none}
+.photo-slot:after{content:"";position:absolute;left:14px;right:14px;top:14px;bottom:16px;border:1px solid #ffffffaa;pointer-events:none}
 .photo-mat{position:relative;padding:5px;background:#e9d9d1;border:1px solid #c8a99b;box-shadow:inset 0 0 0 3px #f8eee5}
-.photo-mat img{width:100%;height:205px;object-fit:cover;display:block;background:linear-gradient(135deg,#ead4d7,#d9cce6);border:1px solid #fff8ef}
-.caption{bottom:8px;font:clamp(19px,2.8vw,27px) 'Caveat',cursive;color:#713044;letter-spacing:.02em}
+.photo-mat img{width:100%;height:220px;object-fit:contain;object-position:center;display:block;background:linear-gradient(135deg,#ead4d7,#d9cce6);border:1px solid #fff8ef}
+.caption{position:relative;display:block;inset:auto;text-align:center;margin:7px 3px 0;min-height:1.35em;font:clamp(19px,2.8vw,27px) 'Caveat',cursive;color:#713044;letter-spacing:.02em;line-height:1.12}
 .photo-tape{position:absolute;z-index:4;top:-9px;left:50%;width:62px;height:19px;transform:translateX(-50%) rotate(-4deg);background:linear-gradient(90deg,#e8c9b4bb,#fff0d6dd,#dfb7b0bb);box-shadow:0 2px 4px #57323a22;clip-path:polygon(4% 0,100% 4%,96% 100%,0 94%)}
 .photo-spark{position:absolute;right:13px;bottom:7px;color:#c18b77;font-size:18px}
 .photo-2{transform:rotate(2.4deg)}.photo-3{transform:rotate(-1.5deg)}.photo-4{transform:rotate(2deg)}.photo-5{transform:rotate(-2deg)}.photo-6{transform:rotate(1.6deg)}.photo-7{transform:rotate(-1deg)}
@@ -96,7 +106,73 @@
 .album-controls button:active{transform:scale(.92)}
 .next-after-letter{margin-top:25px;opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .65s,transform .65s,visibility .65s}
 .next-after-letter.revealed{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-@media(max-width:620px){.album{min-height:430px;padding:9px;border-width:6px}.paper{min-height:390px;padding:12px 6px}.photo-slot{width:94%;padding:7px 7px 38px;margin:20px auto 16px}.photo-mat img{height:180px}.photo-tape{width:48px;height:16px}}
+@media(max-width:620px){.album{min-height:430px;padding:9px;border-width:6px}.paper{min-height:390px;padding:12px 6px}.photo-slot{width:94%;padding:7px 7px 13px;margin:16px auto 14px}.photo-mat{min-height:135px;padding:4px}.photo-mat img{width:auto;height:auto;max-width:100%;max-height:clamp(135px,27vh,205px);object-fit:contain}.photo-tape{width:48px;height:16px}}
+
+
+/* Luxury heirloom album finish: oxblood leather, champagne-gold tooling and archival mounts */
+.album{
+  background:
+    radial-gradient(ellipse at 18% 8%,#ffffff12,transparent 34%),
+    radial-gradient(ellipse at 82% 92%,#16071155,transparent 42%),
+    repeating-linear-gradient(7deg,#ffffff05 0 1px,transparent 1px 5px),
+    linear-gradient(115deg,#35101f 0%,#641e36 23%,#7b3048 50%,#4b172b 100%);
+  border:12px solid #3a1223;border-radius:17px;
+  box-shadow:0 34px 80px #260b1b88,0 8px 18px #2c102055,inset 0 0 0 1px #f0d4a1,inset 0 0 0 4px #8e5360,inset 0 0 0 7px #421729;
+}
+.album:before{
+  width:5px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#5a2a3b,#f1d7a2 28%,#9c6a50 52%,#f5dfb0 76%,#4b1b2d);
+  box-shadow:0 0 0 1px #2b0c1b,0 0 14px #f3d6a055,0 0 28px #18071388;
+}
+.album:after{inset:7px;border:1px solid #e4c58d;border-radius:8px;box-shadow:inset 0 0 0 2px #ffffff12,0 0 0 1px #2d0c1b;}
+.paper{
+  background:
+    radial-gradient(circle at 15% 18%,#ffffffa0 0 1px,transparent 1.8px),
+    radial-gradient(circle at 82% 76%,#b9957b24 0 1px,transparent 2px),
+    linear-gradient(135deg,#fffaf0 0%,#f4e8d8 48%,#e9d6c4 100%);
+  background-size:23px 23px,29px 29px,auto;
+  border:1px solid #c9a979;border-radius:5px;
+  box-shadow:inset 0 0 0 1px #fffdf5,inset 0 0 35px #9c76502b,0 8px 18px #1e081533;
+}
+.paper:before{content:"";position:absolute;inset:5px;border:1px solid #d7bd91;border-radius:2px;pointer-events:none;opacity:.8}
+.paper:after{inset:12px;border:1px solid #b99163;border-style:double;opacity:.72}
+.photo-slot{
+  width:88%;padding:11px 11px 42px;margin:19px auto 20px;
+  background:linear-gradient(145deg,#fffef9,#f0e4d5 70%,#e8d6c4);
+  border:1px solid #b99668;border-radius:4px;
+  box-shadow:0 15px 27px #2a101d40,0 3px 7px #3b1b2222,inset 0 0 0 1px #fff;
+}
+.photo-slot:before{inset:5px;border:1px solid #d6bc91;box-shadow:inset 0 0 0 1px #fff8e8}
+.photo-slot:after{left:15px;right:15px;top:15px;bottom:16px;border:1px solid #ffffffa8}
+.photo-mat{padding:6px;background:linear-gradient(145deg,#f9f0e3,#e5d3c4);border:1px solid #b79a7a;box-shadow:inset 0 0 0 2px #fffaf0,inset 0 0 0 4px #d6c0a4,0 2px 5px #50302222;display:flex;align-items:center;justify-content:center;min-height:150px;overflow:hidden}
+/* Show every photograph in full: preserve its original proportions, never crop faces/outfits. */
+.photo-mat img{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(145px,29vh,235px);object-fit:contain;object-position:center;border:1px solid #fffdf6;background:#eee2d7;flex:0 1 auto}
+.caption{color:#603044;text-shadow:0 1px #fff8ec;letter-spacing:.025em}
+.photo-tape{width:57px;height:17px;top:-8px;background:linear-gradient(90deg,#b38a53,#f8e6b8 45%,#c5a06a);border:1px solid #d8bd8c;box-shadow:0 2px 5px #30101d44;opacity:.9}
+.photo-spark{color:#a77a42;text-shadow:0 1px #fff3d7}
+.album-controls button{border:1px solid #b18b69;background:linear-gradient(145deg,#fffaf0,#ead8c8);color:#633047;box-shadow:0 6px 16px #3d172a22,inset 0 1px #fff;}
+@media(max-width:620px){
+ .album{border-width:9px;border-radius:13px;box-shadow:0 22px 48px #260b1b77,inset 0 0 0 1px #f0d4a1,inset 0 0 0 4px #8e5360,inset 0 0 0 6px #421729}
+ .paper{border-radius:4px}
+ .photo-slot{padding:8px 8px 36px;margin:15px auto 15px}
+ .photo-mat{padding:4px}
+}
+
+
+/* V6: bespoke heirloom detailing — foil crest, tooled corners and a visible book spine */
+.album{padding-top:clamp(48px,7vw,62px);position:relative;isolation:isolate}
+.album-crest{position:absolute;z-index:4;top:9px;left:50%;transform:translateX(-50%);width:min(310px,72%);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;text-align:center;color:#e9c98d;text-shadow:0 1px 0 #35101d,0 0 8px #f4dca044}
+.crest-rule{height:1px;width:100%;background:linear-gradient(90deg,transparent,#b88d58 15%,#f6e2b4 50%,#b88d58 85%,transparent);box-shadow:0 1px 0 #2a0b18}
+.crest-mark{font:clamp(17px,2.7vw,23px) 'Playfair Display',serif;letter-spacing:.18em;font-variant:small-caps;background:linear-gradient(#fff0c9 10%,#c99a5e 48%,#f8e6bb 68%,#95683d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #210914)}
+.crest-mark i{font-style:normal;font-size:.7em;margin:0 .35em;color:#e8c98f}
+.crest-name{font:italic 9px 'Playfair Display',serif;letter-spacing:.19em;text-transform:uppercase;color:#d9b77e;margin:1px 0 3px}
+.album:before{z-index:3}
+.album:after{pointer-events:none;z-index:3;inset:7px;border:1px solid #e4c58d;border-radius:8px;box-shadow:inset 0 0 0 2px #ffffff12,0 0 0 1px #2d0c1b}
+.album{box-shadow:0 34px 80px #260b1b88,0 8px 18px #2c102055,inset 0 0 0 1px #f0d4a1,inset 0 0 0 4px #8e5360,inset 0 0 0 7px #421729, inset 0 0 22px #16061166}
+.paper{position:relative}
+.paper:before{border-color:#c7a36d;box-shadow:0 0 0 1px #fff8e9,inset 0 0 0 1px #d8bd91}
+.photo-slot{border-color:#c4a16e;box-shadow:0 15px 27px #2a101d40,0 3px 7px #3b1b2222,inset 0 0 0 1px #fff,inset 0 0 0 3px #ead9bf}
+@media(max-width:620px){.album{padding-top:48px}.album-crest{top:7px;width:68%}.crest-name{font-size:8px;letter-spacing:.13em}}
 
 </style></head>
 <body>
@@ -118,7 +194,7 @@
 </div></section>
 <section class="scene" id="s3"><div class="inner">
 <h2 class="scrap-head">What I love about you? ♡</h2><p class="scrap-sub">little things, kept close to my heart</p>
-<div class="album" id="album"><div class="paper" id="leftPage"><span class="sticker one">✿</span><div class="scribble">a few favourite things…</div><div id="leftContent"></div><span class="sticker two">♡</span></div><div class="paper" id="rightPage"><span class="sticker one">✧</span><div id="rightContent"></div><div class="scribble">collected with affection</div><span class="sticker two">❀</span></div></div>
+<div class="album" id="album"><div class="album-crest" aria-hidden="true"><span class="crest-rule"></span><span class="crest-mark">R <i>✧</i> M</span><span class="crest-name">A little collection of you</span><span class="crest-rule"></span></div><div class="paper" id="leftPage"><span class="sticker one">✿</span><div class="scribble">a few favourite things…</div><div id="leftContent"></div><span class="sticker two">♡</span></div><div class="paper" id="rightPage"><span class="sticker one">✧</span><div id="rightContent"></div><div class="scribble">collected with affection</div><span class="sticker two">❀</span></div></div>
 <div class="album-controls"><button id="prev" aria-label="Previous scrapbook page">‹</button><span class="counter" id="counter">1 / 4</span><button id="next" aria-label="Next scrapbook page">›</button></div>
 <div style="margin-top:24px"><button class="pill" id="toLetter">There's something I kept for you 💌</button></div>
 </div></section>
@@ -188,6 +264,20 @@ function floralWall(mode='bloom'){
     const core=document.createElement('b');petal.appendChild(core);overlay.appendChild(petal);
   }
 }
+function giftBurst(){
+  overlay.innerHTML='<div class="gift-opening-wash"></div><div class="gift-box-burst"></div>';
+  const tones=['#e88eae','#f4b7a5','#bda8e4','#fff0d2','#d98ca4'];
+  for(let i=0;i<34;i++){
+    const p=document.createElement('span');p.className='gift-burst-petal';p.textContent=['✿','✧','❀','♡'][i%4];
+    const angle=(Math.PI*2*i/34)+(Math.random()-.5)*.25;
+    const distance= Math.min(innerWidth,innerHeight)*(.35+Math.random()*.48);
+    p.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');
+    p.style.setProperty('--dy',(Math.sin(angle)*distance)+'px');
+    p.style.setProperty('--tone',tones[i%tones.length]);p.style.setProperty('--scale',(.55+Math.random()*1.2).toFixed(2));
+    p.style.setProperty('--spin',(Math.random()*300-150)+'deg');p.style.setProperty('--delay',(Math.random()*.28)+'s');
+    overlay.appendChild(p);
+  }
+}
 function flowers(){floralWall('bloom')}
 function roses(){floralWall('roses')}
 function polaroids(){
@@ -211,7 +301,7 @@ function stars(){
   }
   const fold=document.createElement('div');fold.className='folding-letter';fold.textContent='♡';overlay.appendChild(fold);
 }
-function go(n,kind){if(transitioning||n===current)return;transitioning=true;overlay.classList.add('go');({bloom:flowers,roses,polaroids,stars}[kind]||flowers)();setTimeout(()=>showScene(n),2350);setTimeout(()=>{overlay.classList.remove('go');overlay.innerHTML='';transitioning=false},4600)}
+function go(n,kind){if(transitioning||n===current)return;transitioning=true;overlay.classList.add('go');({gift:giftBurst,bloom:flowers,roses,polaroids,stars}[kind]||flowers)();setTimeout(()=>showScene(n),2350);setTimeout(()=>{overlay.classList.remove('go');overlay.innerHTML='';transitioning=false},4600)}
 function startMusic(){
   if(musicStarted) return;
   audio.volume=0.82;
@@ -220,7 +310,7 @@ function startMusic(){
     playback.then(()=>{musicStarted=true;}).catch(()=>{musicStarted=false;});
   } else { musicStarted=true; }
 }
-document.getElementById('gift').onclick=()=>{startMusic();go(1,'bloom')};
+document.getElementById('gift').onclick=()=>{startMusic();go(1,'gift')};
 document.getElementById('openBtn').onclick=()=>document.getElementById('gift').click();
 document.getElementById('birthdayEnvelope').onclick=()=>{
   if(document.getElementById('birthdayNote').classList.contains('show')) return;
